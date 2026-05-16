@@ -4,6 +4,9 @@
 
 This repository contains the full code, pre-registrations, trained model weights, result JSONs, figures, and paper draft for the study.
 
+For a repo-level map, current exploration status, maintenance risks, and
+possible next work, see [REPO_SUMMARY.md](REPO_SUMMARY.md).
+
 ## The finding in one paragraph
 
 Standard cross-model universality analyses use CKA or generalized eigenproblems to identify "shared" subspaces across independently-trained networks, then ablate those subspaces to test causality. On a 33-model zoo trained to 5-digit addition, this standard protocol reported "shared subspace ablation hurts *less* than random" (p<0.001) — which would suggest shared directions are not causally load-bearing. We show this finding is an artifact of three independent methodological confounds: the unrestricted generalized eigenproblem selects low-variance directions (A1); unit-norm random baselines are not variance-matched to the structured subspace (A2); and single-subspace ablation is blind to causal signal that the network encodes redundantly across the subspace and its orthogonal complement (A3). Joint ablation of shared ∪ complement reveals **hidden load of 0.36–0.64 of accuracy drop** that single-subspace ablation cannot see. The phenomenon replicates on a second task (mod-23 arithmetic) and at two additional depths (6-layer and 8-layer architectures), with the "shared dead at last-residual-before-unembed" signature appearing robustly at layer N-1 across all three tested depths.
